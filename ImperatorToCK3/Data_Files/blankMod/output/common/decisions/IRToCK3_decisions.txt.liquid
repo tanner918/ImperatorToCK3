@@ -559,7 +559,7 @@ irtock3_form_japan_decision = {
 		# If you don't already have an administrative government, all powerful vassals have 40+ opinion of you (30+ for AI)
 		trigger_if = {
 			limit = {
-				NOT = { government_allows = administrative }
+				NOT = { government_has_mechanic = administrative }
 			}
 			
 			# For some reason, modifying the "value" below doesn't work the same as it does above, so need to do them separately
