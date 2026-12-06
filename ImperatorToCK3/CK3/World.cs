@@ -474,7 +474,7 @@ internal sealed class World {
 			return;
 		}
 
-		bool irChristianityExists = irWorld.Religions.Any(r => r.Id.Equals("christianity", StringComparison.OrdinalIgnoreCase)); // Timeline Extender (the mod christianity is likely to come from), seems to set the variable "christianity_spreads_locally" when it begins spreading. Should that be used instead?
+		bool irChristianityExists = irWorld.Religions.Any(r => r.Id.Equals("christianity", StringComparison.OrdinalIgnoreCase));
 		if (irChristianityExists) {
 			Date nestorianSchismDate = new(432, 10, 30); // should match @after_nestorian_schism value from religion_map.txt
 			Date chalcedonianSchismDate = new(451, 8, 25); // should match @after_chalcedon value from religion_map.txt
@@ -498,13 +498,10 @@ internal sealed class World {
 		}
 
 		Logger.Info("No indication of Manichaeism spreading in Imperator save, removing Manichaeism from CK3...");
-		HashSet<string> ck3ManicheanFaithIds = ["manichaean_faith", "manichean", "mingism"];
-		HashSet<string> ck3ManicheanRiteIds = ["manichean", "mingism"];
+		HashSet<string> ck3ManicheanFaithIds = ["manichean", "mingism"];
 		var ck3BookmarkDate = config.CK3BookmarkDate;
 		var manichaeanProvinces = Provinces
-			.Where(p =>
-				(p.GetFaithId(ck3BookmarkDate) is string faithId && ck3ManicheanFaithIds.Contains(faithId)) ||
-				(p.GetRiteId(ck3BookmarkDate) is string riteId && ck3ManicheanRiteIds.Contains(riteId)))
+			.Where(p => p.GetFaithId(ck3BookmarkDate) is string faithId && ck3ManicheanFaithIds.Contains(faithId))
 			.ToHashSet();
 
 		UseNeighborProvincesToConvertProvincesOfReligion(manichaeanProvinces, ck3BookmarkDate);
@@ -1066,14 +1063,8 @@ internal sealed class World {
 		}
 
 		var muslimFaiths = islam.Faiths;
-		var muslimRites = Religions.Rites
-			.Where(r => r.FaithId is string riteFaithId && muslimFaiths.ContainsKey(riteFaithId))
-			.Select(r => r.Id)
-			.ToHashSet();
 		var muslimProvinces = Provinces
-			.Where(p =>
-				(p.GetFaithId(date) is string faithId && muslimFaiths.ContainsKey(faithId)) ||
-				(p.GetRiteId(date) is string riteId && muslimRites.Contains(riteId)))
+			.Where(p => p.GetFaithId(date) is string faithId && muslimFaiths.ContainsKey(faithId))
 			.ToHashSet();
 
 		var regionToNewFaithMap = new List<KeyValuePair<string, string>> {
@@ -1141,7 +1132,7 @@ internal sealed class World {
 			if (provincesOfReligion.Contains(candidate)) {
 				continue;
 			}
-			if ((candidate.GetFaithId(date) is null && candidate.GetRiteId(date) is null) || MapData.IsImpassable(candidate.Id)) {
+			if (candidate.GetFaithId(date) is null || MapData.IsImpassable(candidate.Id)) {
 				continue;
 			}
 			if (!provincePositions.TryGetValue(candidate.Id, out var candidatePosition)) {
@@ -1177,16 +1168,9 @@ internal sealed class World {
 				continue;
 			}
 
-			// Use Rites before Faiths
-			if (closestValidProvince.GetRiteId(date) is not null) {
-				var riteId = closestValidProvince.GetRiteId(date)!;
-				Logger.Debug($"Using rite \"{riteId}\" of closest province for province {province.Id}");
-				province.SetRiteIdAndOverrideExistingEntries(riteId);
-			} else {
-				var faithId = closestValidProvince.GetFaithId(date)!;
-				Logger.Debug($"Using faith \"{faithId}\" of closest province for province {province.Id}");
-				province.SetFaithIdAndOverrideExistingEntries(faithId);
-			}
+			var faithId = closestValidProvince.GetFaithId(date)!;
+			Logger.Debug($"Using faith \"{faithId}\" of closest province for province {province.Id}");
+			province.SetFaithIdAndOverrideExistingEntries(faithId);
 			provincesOfReligion.Remove(province);
 		}
 	}
@@ -1199,7 +1183,6 @@ internal sealed class World {
 			}
 
 			string? neighborFaithId = null;
-			string? neighborRiteId = null;
 			foreach (var neighborId in neighborIds) {
 				if (!Provinces.TryGetValue(neighborId, out var neighborProvince)) {
 					continue;
@@ -1210,22 +1193,16 @@ internal sealed class World {
 				}
 
 				neighborFaithId = neighborProvince.GetFaithId(date);
-				neighborRiteId = neighborProvince.GetRiteId(date);
-				if ((neighborFaithId is not null) || (neighborRiteId is not null)) {
+				if (neighborFaithId is not null) {
 					break;
 				}
 			}
-
-			// Use Rites before Faiths
-			if (neighborRiteId is not null) {
-				Logger.Debug($"Using neighbor's rite \"{neighborRiteId}\" for province {province.Id}.");
-				province.SetRiteIdAndOverrideExistingEntries(neighborRiteId);
-			} else if (neighborFaithId is not null) {
-				Logger.Debug($"Using neighbor's faith \"{neighborFaithId}\" for province {province.Id}.");
-				province.SetFaithIdAndOverrideExistingEntries(neighborFaithId);
-			} else {
+			if (neighborFaithId is null) {
 				continue;
 			}
+
+			Logger.Debug($"Using neighbor's faith \"{neighborFaithId}\" for province {province.Id}.");
+			province.SetFaithIdAndOverrideExistingEntries(neighborFaithId);
 			provincesOfReligion.Remove(province);
 		}
 	}
@@ -1233,14 +1210,8 @@ internal sealed class World {
 		Logger.Info("Removing Christianity from the map...");
 
 		var christianFaiths = christianity.Faiths;
-		var christianRites = Religions.Rites
-			.Where(r => r.FaithId is string riteFaithId && christianFaiths.ContainsKey(riteFaithId))
-			.Select(r => r.Id)
-			.ToHashSet();
 		var christianProvinces = Provinces
-			.Where(p =>
-				(p.GetFaithId(ck3BookmarkDate) is string faithId && christianFaiths.ContainsKey(faithId)) ||
-				(p.GetRiteId(ck3BookmarkDate) is string riteId && christianRites.Contains(riteId)))
+			.Where(p => p.GetFaithId(ck3BookmarkDate) is string faithId && christianFaiths.ContainsKey(faithId))
 			.ToHashSet();
 
 		UseNeighborProvincesToConvertProvincesOfReligion(christianProvinces, ck3BookmarkDate);
@@ -1256,24 +1227,18 @@ internal sealed class World {
 	private void ReplaceMiaphysiteChristianityWithNiceneChristianity(Religion christianity, Date ck3BookmarkDate) {
 		Logger.Info("Replacing Miaphysite Christianity with Nicene Christianity...");
 
-		HashSet<string> miaphysiteFaithIds = ["coptic", "miaphysitism", "armenian_apostolic"];
-		HashSet<string> miaphysiteRiteIds = ["coptic_rite", "antiochian_rite", "ethiopian_rite", "armenian_rite"];
+		HashSet<string> miaphysiteFaithIds = ["coptic", "armenian_apostolic"];
 		var miaphysiteProvinces = Provinces
-			.Where(p =>
-				(p.GetFaithId(ck3BookmarkDate) is string faithId && miaphysiteFaithIds.Contains(faithId)) ||
-				(p.GetRiteId(ck3BookmarkDate) is string riteId && miaphysiteRiteIds.Contains(riteId)))
+			.Where(p => p.GetFaithId(ck3BookmarkDate) is string faithId && miaphysiteFaithIds.Contains(faithId))
 			.ToArray();
 
-		string[] replacementRiteIds = ["nicene", "chalcedonian", "byzantine_rite", "roman_rite"];
-		var christianRiteIds = Religions.Rites
-			.Where(r => r.FaithId is string riteFaithId && christianity.Faiths.ContainsKey(riteFaithId))
-			.Select(r => r.Id)
-			.ToArray();
-		var bestReplacementRiteId = replacementRiteIds
-			.FirstOrDefault(id => christianRiteIds.Contains(id)) ?? christianRiteIds.First();
+		string[] replacementFaithIds = ["nicene", "chalcedonian", "orthodox", "catholic"];
+		var bestReplacementFaithId = replacementFaithIds
+			.Select(id => christianity.Faiths.TryGetValue(id, out var faith) ? faith : null)
+			.FirstOrDefault(f => f is not null)?.Id ?? christianity.Faiths.First().Id;
 
 		foreach (var province in miaphysiteProvinces) {
-			province.SetRiteIdAndOverrideExistingEntries(bestReplacementRiteId);
+			province.SetFaithIdAndOverrideExistingEntries(bestReplacementFaithId);
 		}
 	}
 
@@ -1281,23 +1246,17 @@ internal sealed class World {
 		Logger.Info("Replacing Nestorian Christianity with Nicene Christianity...");
 
 		HashSet<string> nestorianFaithIds = ["nestorian", "indian_catholic"]; // indian_catholic is from RoA
-		HashSet<string> nestorianRiteIds = ["nestorian", "indian_catholic"]; // indian_catholic is from RoA
 		var nestorianProvinces = Provinces
-			.Where(p =>
-				(p.GetFaithId(ck3BookmarkDate) is string faithId && nestorianFaithIds.Contains(faithId)) ||
-				(p.GetRiteId(ck3BookmarkDate) is string riteId && nestorianRiteIds.Contains(riteId)))
+			.Where(p => p.GetFaithId(ck3BookmarkDate) is string faithId && nestorianFaithIds.Contains(faithId))
 			.ToArray();
 
-		string[] replacementRiteIds = ["nicene", "chalcedonian", "byzantine_rite", "roman_rite"];
-		var christianRiteIds = Religions.Rites
-			.Where(r => r.FaithId is string riteFaithId && christianity.Faiths.ContainsKey(riteFaithId))
-			.Select(r => r.Id)
-			.ToArray();
-		var bestReplacementRiteId = replacementRiteIds
-			.FirstOrDefault(id => christianRiteIds.Contains(id)) ?? christianRiteIds.First();
+		string[] replacementFaithIds = ["nicene", "chalcedonian", "orthodox", "catholic"];
+		var bestReplacementFaithId = replacementFaithIds
+			.Select(id => christianity.Faiths.TryGetValue(id, out var faith) ? faith : null)
+			.FirstOrDefault(f => f is not null)?.Id ?? christianity.Faiths.First().Id;
 
 		foreach (var province in nestorianProvinces) {
-			province.SetRiteIdAndOverrideExistingEntries(bestReplacementRiteId);
+			province.SetFaithIdAndOverrideExistingEntries(bestReplacementFaithId);
 		}
 	}
 

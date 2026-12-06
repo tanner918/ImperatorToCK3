@@ -23,13 +23,6 @@ internal sealed partial class Province {
 		faithHistoryField.AddEntryToHistory(null, "faith", faithId);
 		History.Fields["rite"].RemoveAllEntries();
 	}
-
-	public void SetRiteIdAndOverrideExistingEntries(string riteId) {
-		var riteHistoryField = History.Fields["rite"];
-		riteHistoryField.RemoveAllEntries();
-		riteHistoryField.AddEntryToHistory(null, "rite", riteId);
-		History.Fields["faith"].RemoveAllEntries();
-	}
 	
 	public void SetFaithId(string faithId, Date? date) {
 		History.AddFieldValue(date, "faith", "faith", faithId);
