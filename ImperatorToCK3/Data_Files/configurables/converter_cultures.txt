@@ -449,7 +449,9 @@ non_indo_european_iberian = {
 	name_list = name_list_iberian
 
 	ethnicities = {
-		10 = mediterranean
+		75 = mediterranean
+		17 = mediterranean_fair_hair
+		8 = mediterranean_ginger
 	}
 
 	coa_gfx = { iberian_group_coa_gfx western_coa_gfx }
@@ -922,44 +924,6 @@ qahtanite = { # https://en.wikipedia.org/wiki/Qahtanite
 	unit_gfx = { mena_unit_gfx }
 }
 
-egyptian = {  # override of vanilla culture
-    INVALIDATED_BY = {
-		tfe = { egyptian } # TFE already makes this culture a hybrid of bedouin and kemetic, so we don't need to override it.
-	}
-
-	color = { 0.1 0.6 0.1 }
-
-	# ImperatorToCK3: Make Arabic Egyptian a hybrid of Bedouin and Old Egyptian
-	created = 640.1.1
-	parents = { bedouin ancient_egyptian }
-
-	ethos = ethos_spiritual
-	heritage = heritage_arabic
-	language = language_arabic
-	martial_custom = martial_custom_male_only
-	head_determination = head_determination_domain
-	house_coa_frame = house_frame_10
-	house_coa_mask_offset = { 0.0 -0.06 }
-	house_coa_mask_scale = { 0.9 0.9 }
-	traditions = {
-		tradition_philosopher_culture
-		tradition_agrarian
-		tradition_zealous_people
-		tradition_mubarizuns
-	}
-
-	name_list = name_list_egyptian
-
-	coa_gfx = { arabic_group_coa_gfx }
-	building_gfx = { arabic_group_building_gfx mena_building_gfx }
-	clothing_gfx = { dde_abbasid_clothing_gfx mena_clothing_gfx }
-	unit_gfx = { mena_unit_gfx }
-
-	ethnicities = {
-		10 = arab
-	}
-}
-
 dalmatian = {
     INVALIDATED_BY = {
 		tfe = { dalmatian illyrian } # TFE illyrian represents the same thing.
@@ -1306,7 +1270,9 @@ hellenic_greek = { # Now used to represent non-Romanized Greeks
 	unit_gfx = { eastern_unit_gfx }
 
 	ethnicities = {
-		10 = mediterranean_byzantine
+		86 = mediterranean_byzantine
+		9 = mediterranean_fair_hair
+		5 = mediterranean_ginger
 	}
 }
 
@@ -1322,7 +1288,6 @@ greek = { # Overwriting the vanilla greek definition to make it better represent
 	color = greek
 
 	ethos = ethos_bureaucratic
-	head_determination = head_determination_domain
 	# TFE uses its own hellenistic heritage in place of the byzantine heritage
 	MOD_DEPENDENT = {
 		IF tfe = {
@@ -1333,9 +1298,7 @@ greek = { # Overwriting the vanilla greek definition to make it better represent
 	}
 	language = language_greek
 	martial_custom = martial_custom_male_only
-	house_coa_frame = house_frame_02
-	house_coa_mask_offset = { 0.0 0.055 }
-	house_coa_mask_scale = { 0.9 0.9 }
+	head_determination = head_determination_domain
 
 	dlc_tradition = {
 		trait = tradition_ep3_imperial_tagmata
@@ -1369,9 +1332,14 @@ greek = { # Overwriting the vanilla greek definition to make it better represent
 	building_gfx = { byzantine_building_gfx }
 	clothing_gfx = { byzantine_clothing_gfx }
 	unit_gfx = { eastern_unit_gfx }
+	house_coa_frame = house_frame_02
+	house_coa_mask_offset = { 0.0 0.055 }
+	house_coa_mask_scale = { 0.9 0.9 }
 
 	ethnicities = {
-		10 = mediterranean_byzantine
+		86 = mediterranean_byzantine
+		9 = mediterranean_fair_hair
+		5 = mediterranean_ginger
 	}
 }
 
@@ -1418,7 +1386,9 @@ macedonian = {
 	unit_gfx = { eastern_unit_gfx }
 
 	ethnicities = {
-		10 = mediterranean_byzantine
+		86 = mediterranean_byzantine
+		9 = mediterranean_fair_hair
+		5 = mediterranean_ginger
 	}
 }
 
@@ -1558,7 +1528,9 @@ italiote = {
 	color = rgb { 103 145 255 }
 	name_list = name_list_ancient_greek
 	ethnicities = {
-		10 = mediterranean_byzantine
+		86 = mediterranean_byzantine
+		9 = mediterranean_fair_hair
+		5 = mediterranean_ginger
 	}
 	martial_custom = martial_custom_male_only
 
@@ -3070,8 +3042,10 @@ roman = {
 	house_coa_frame = house_frame_22
 	house_coa_mask_offset = { 0.0 0.11 }
 	house_coa_mask_scale = { 0.85 0.85 }
-	traditions = {
-		tradition_poetry
+	dlc_tradition = {
+		trait = tradition_roman_law
+		requires_dlc_flag = silk_and_silver
+		fallback = tradition_legalistic
 	}
 	dlc_tradition = {
 		trait = tradition_ep3_imperial_tagmata
@@ -3091,7 +3065,7 @@ roman = {
 	dlc_tradition = {
 		trait = tradition_ep3_cultivated_sophistication
 		requires_dlc_flag = roads_to_power
-		fallback = tradition_legalistic
+		fallback = tradition_poetry
 	}
 
 	name_list = name_list_roman
@@ -3106,11 +3080,13 @@ roman = {
 	}
 	building_gfx = { mediterranean_building_gfx }
 	clothing_gfx = { byzantine_clothing_gfx }
-	clothing_gfx = { western_clothing_gfx }
+	clothing_gfx = { italian_clothing_gfx western_clothing_gfx }
 	unit_gfx = { eastern_unit_gfx }
 
 	ethnicities = {
-		10 = mediterranean
+		85 = mediterranean
+		10 = mediterranean_fair_hair
+		5 = mediterranean_ginger
 	}
 }
 
@@ -3301,7 +3277,13 @@ carthaginian = {
 	house_coa_mask_scale = { 0.95 0.95 }
 
 	ethnicities = {
-		10 = arab
+		30 = mediterranean_dark_hair
+		15 = mediterranean_brown_hair
+		5 = mediterranean_fair_hair
+		25 = arab
+		15 = levantine_dark_hair
+		7 = levantine_brown_hair
+		3 = levantine_fair_hair
 	}
 }
 
@@ -3330,7 +3312,14 @@ phoenician = {
 	name_list = name_list_punic
 
 	ethnicities = {
-		10 = arab
+		20 = arab
+		40 = levantine_dark_hair
+		20 = levantine_brown_hair
+		7 = levantine_fair_hair
+		3 = levantine_ginger
+		5 = mediterranean_dark_hair
+		4 = mediterranean_brown_hair
+		1 = mediterranean_ginger
 	}
 
 	coa_gfx = { arabic_group_coa_gfx }
@@ -4156,42 +4145,6 @@ hatti = { #Pre-Hittite people of central Anatolia
 	unit_gfx = { mena_unit_gfx }
 }
 
-# No guarantee that the Visigoths will conquer Iberia, so changing Visigothic Codes to Equal Inheritance, since they seem to have at least practiced that
-basque = {
-	INVALIDATED_BY = {
-		tfe = { basque } # TFE makes its own changes that should be kept
-		wtwsms = { basque } # WtWSMS makes its own changes that should be kept
-	}
-	color = basque
-
-	ethos = ethos_egalitarian
-	heritage = heritage_iberian
-	language = language_basque
-	martial_custom = martial_custom_male_only
-	head_determination = head_determination_domain
-	traditions = {
-		tradition_equal_inheritance
-		tradition_mountaineers
-		tradition_wedding_ceremonies
-	}
-
-	dlc_tradition = {
-		trait = tradition_fp2_ritualised_friendship
-		requires_dlc_flag = the_fate_of_iberia
-	}
-
-	name_list = name_list_basque
-
-	coa_gfx = { iberian_group_coa_gfx western_coa_gfx }
-	building_gfx = { iberian_building_gfx }
-	clothing_gfx = { iberian_christian_clothing_gfx western_clothing_gfx }
-	unit_gfx = { iberian_christian_unit_gfx }
-
-	ethnicities = {
-		10 = mediterranean
-	}
-}
-
 # Broader Anatolian culture to replace old anachronistic Hittite culture
 anatolian = {
     INVALIDATED_BY = {
@@ -4272,7 +4225,7 @@ old_bashu = {
 		tradition_swords_for_hire
 	}
 
-	name_list = name_list_han # For now
+	name_list = name_list_yi # Best thing for now
 
 	MOD_DEPENDENT = {
 		IF aep = {
@@ -4387,16 +4340,16 @@ bai = {
 		requires_dlc_flag = all_under_heaven
 	}
 
-	name_list = name_list_han
+	name_list = name_list_yi # reused
 
 	coa_gfx = { chinese_group_coa_gfx }
 	building_gfx = { chinese_building_gfx }
-	clothing_gfx = { chinese_clothing_gfx }
+	clothing_gfx = { dali_clothing_gfx chinese_clothing_gfx }
 	unit_gfx = { chinese_unit_gfx }
 	house_coa_frame = house_china
 
 	ethnicities = {
-		10 = asian_han_chinese
+		100 = asian_han_chinese
 	}
 }
 
@@ -4589,15 +4542,15 @@ yi = {
 		fallback = tradition_xenophilic
 	}
 
-	name_list = name_list_han
+	name_list = name_list_yi
 
 	coa_gfx = { chinese_group_coa_gfx }
 	building_gfx = { chinese_building_gfx }
-	clothing_gfx = { chinese_clothing_gfx }
+	clothing_gfx = { dali_clothing_gfx chinese_clothing_gfx }
 	unit_gfx = { chinese_unit_gfx }
 	house_coa_frame = house_china
 
 	ethnicities = {
-		10 = asian_han_chinese
+		100 = asian_han_chinese
 	}
 }
