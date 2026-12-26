@@ -3,19 +3,40 @@
 # ROA uses (broadest->specific): heritage_family (multiple allowed) -> heritage_group (multiple allowed); optionally also allows heritage_kulturbund
 # TFE uses (broadest->specific): heritage_family -> heritage_group
 
+# With Silk & Silver, all base game heritages have special parameters that can influence goods their cultures need, so make sure similar parameters are included in the heritage definitions here.
+# All heritages have one parameter from each of the following categories:
+## "housing_*_demand" (Seems like it may represent some common "comfort" foods people used),
+### where * can be: fruit, honey, cheese, tea, olive_oil
+
+## "court_finery_*_demand" (Not 100% certain, but may represent common items used for decorating courts/housing),
+### where * can be: textiles, silk, furs
+
+## "votive_*_demand" (Votive Offerings, "things displayed/deposited in religious/sacred places, as gifts to the gods or to gain favor of supernatural forces"),
+### where * can be: gold, incense, spices, amber, silver, copper, gems, ivory, ceramics, lacquerware, medicaments
+
+## Other base game goods parameters used include (should be almost all, but may have missed some):
+### war_paint_dyes_demand, dyed_finery_demand, castle_wine_demand, copper_casting, spiced_cuisine, fleet_timber_imports, chinese_ceramics_barter, glass_bead_trade,
+### northern_salt_curing, amber_amulets, saharan_gold_minting, gilded_temples, fur_trimmed_finery, hetaireia_guard, saharan_salt_reliance, imported_porcelain_display,
+### cloth_mordant_alum, song_horse_shortage, ivory_carving_patronage, temple_silver_offerings, imported_war_horses, silver_ingot_currency, saharan_cloth_imports,
+### northern_wine_imports, cattle_wealth, fustian_weaving, steppe_sable_finery, steppe_border_trade, northern_beer_imports, butter_tea_drinking
+
+
 heritage_nuragic = {
     REPLACED_BY = {
     	tfe = { heritage_nuragic }
     	vanilla_ck3 = { heritage_nuragic }
     }
-	MOD_DEPENDENT = {
-		IF @[roa|wtwsms] = {
-			parameters = {
+	parameters = {
+		# Copied from heritage_latin
+		housing_olive_oil_demand = yes
+		court_finery_textiles_demand = yes
+		votive_copper_demand = yes # They seem to have made votive bronze swords
+
+		MOD_DEPENDENT = {
+			IF @[roa|wtwsms] = {
 				heritage_group_nuragic = yes
 				heritage_family_european = yes
-			}
-		} ELSE_IF tfe = {
-			parameters = {
+			} ELSE_IF tfe = {
 				heritage_group_nuragic = yes
 				heritage_family_mediterranean = yes
 			}
@@ -35,25 +56,27 @@ heritage_anatolian = {
 		tfe = { heritage_anatolian }
 		vanilla_ck3 = { heritage_anatolian }
 	}
-	MOD_DEPENDENT = {
-		IF roa = {
-			parameters = {
+	parameters = {
+		# Copied from heritage_byzantine
+		housing_olive_oil_demand = yes
+		court_finery_silk_demand = yes
+		votive_incense_demand = yes
+
+		MOD_DEPENDENT = {
+			IF roa = {
 				heritage_group_anatolian = yes
 				heritage_family_european = yes
-			}
-		} ELSE_IF tfe = {
-			parameters = {
+			} ELSE_IF tfe = {
 				heritage_group_balko_anatolian = yes
 				heritage_family_mediterranean = yes
 			}
+			ELSE_IF wtwsms = {
+				heritage_group_balko_anatolian = yes
+				heritage_family_european = yes
+				heritage_family_west_asian = yes
+			}
 		}
-		ELSE_IF wtwsms = {
-		parameters = {
-		heritage_group_balko_anatolian = yes
-		heritage_family_european = yes
-		heritage_family_west_asian = yes
-		}
-	}}
+	}
 	type = heritage
 	is_shown = {
 		heritage_is_shown_trigger = {
@@ -68,14 +91,18 @@ heritage_gaulish = {
     REPLACED_BY = {
 		vanilla_ck3 = { heritage_gaulish }
 	}
-	MOD_DEPENDENT = {
-		IF @[roa|wtwsms] = {
-			parameters = {
+	parameters = {
+		# Copied from heritage_brythonic
+		war_paint_dyes_demand = yes
+		housing_cheese_demand = yes
+		court_finery_furs_demand = yes
+		votive_copper_demand = yes
+
+		MOD_DEPENDENT = {
+			IF @[roa|wtwsms] = {
 				heritage_group_celtic = yes
 				heritage_family_european = yes
-			}
-		} ELSE_IF tfe = {
-			parameters = {
+			} ELSE_IF tfe = {
 				heritage_group_latin = yes
 				heritage_family_mediterranean = yes
 			}
@@ -95,9 +122,15 @@ heritage_iberian_celtic = { # https://en.wikipedia.org/wiki/List_of_ancient_Celt
 		tfe = { heritage_celtiberian }
 		vanilla_ck3 = { heritage_iberian_celtic }
 	}
-	MOD_DEPENDENT = {
-		IF @[roa|wtwsms] = {
-			parameters = {
+	parameters = {
+		# Copied from heritage_brythonic
+		war_paint_dyes_demand = yes
+		housing_cheese_demand = yes
+		court_finery_furs_demand = yes
+		votive_copper_demand = yes
+
+		MOD_DEPENDENT = {
+			IF @[roa|wtwsms] = {
 				heritage_group_celtic = yes
 				heritage_family_european = yes
 			}
@@ -117,14 +150,17 @@ heritage_punic = {
 		tfe = { heritage_punic }
 		vanilla_ck3 = { heritage_punic heritage_phoenician }
 	}
-	MOD_DEPENDENT = {
-		IF @[roa|tfe] = {
-			parameters = {
+	parameters = {
+		# Copied from heritage_phoenician
+		housing_olive_oil_demand = yes
+		court_finery_textiles_demand = yes
+		votive_ivory_demand = yes
+
+		MOD_DEPENDENT = {
+			IF @[roa|tfe] = {
 				heritage_group_levantine = yes
 				heritage_family_middle_eastern = yes
-			}
-		} ELSE_IF wtwsms = {
-			parameters = {
+			} ELSE_IF wtwsms = {
 				heritage_group_west_asian = yes
 				heritage_family_west_asian = yes
 			}
@@ -145,14 +181,17 @@ heritage_romano_british = {
 		wtwsms = { heritage_romano_british }
 		vanilla_ck3 = { heritage_romano_british }
 	}
-	MOD_DEPENDENT = {
-		IF roa = {
-			parameters = {
+	parameters = {
+		# Not sure what would be best, so just copied heritage_latin for now
+		housing_olive_oil_demand = yes
+		court_finery_textiles_demand = yes
+		votive_gold_demand = yes
+
+		MOD_DEPENDENT = {
+			IF roa = {
 				heritage_group_celtic = yes # Romano-British, historically, were likely native Britons who began adopting Roman culture
 				heritage_family_european = yes
-			}
-		} ELSE_IF tfe = {
-			parameters = {
+			} ELSE_IF tfe = {
 				heritage_group_celtic = yes # Romano-British, historically, were likely native Britons who began adopting Roman culture
 				heritage_family_northern = yes
 			}
@@ -172,14 +211,17 @@ heritage_romano_germanic = {
 		tfe = { heritage_romano_germanic }
 		vanilla_ck3 = { heritage_romano_germanic }
 	}
-	MOD_DEPENDENT = {
-		IF @[roa|wtwsms] = {
-			parameters = {
+	parameters = {
+		# Not sure what would be best, so just copied heritage_latin for now
+		housing_olive_oil_demand = yes
+		court_finery_textiles_demand = yes
+		votive_gold_demand = yes
+
+		MOD_DEPENDENT = {
+			IF @[roa|wtwsms] = {
 				heritage_group_germanic = yes # Historically, the Romano-Germanic peoples would have been Germanic peoples who began adopting Roman culture.
 				heritage_family_european = yes
-			}
-		} ELSE_IF tfe = {
-			parameters = {
+			} ELSE_IF tfe = {
 				heritage_group_germanic = yes # Historically, the Romano-Germanic peoples would have been Germanic peoples who began adopting Roman culture.
 				heritage_family_northern = yes
 			}
@@ -201,6 +243,12 @@ heritage_east_germanic = {
 		roa = { heritage_east_germanic }
 		vanilla_ck3 = { heritage_east_germanic }
 	}
+	parameters = {
+		# Copied from heritage_gothic
+		housing_olive_oil_demand = yes
+		court_finery_furs_demand = yes
+		votive_gold_demand = yes
+	}
 	type = heritage
 	is_shown = {
 		heritage_is_shown_trigger = {
@@ -215,14 +263,17 @@ heritage_thracian = {
 		tfe = { heritage_daco_thracian }
 		vanilla_ck3 = { heritage_thracian }
 	}
-	MOD_DEPENDENT = {
-		IF wtwsms = {
-			parameters = {
+	parameters = {
+		# Copied from heritage_byzantine
+		housing_olive_oil_demand = yes
+		court_finery_silk_demand = yes
+		votive_incense_demand = yes
+
+		MOD_DEPENDENT = {
+			IF wtwsms = {
 				heritage_group_balko_anatolian = yes
 				heritage_family_european = yes
-			}
-		} ELSE_IF roa = {
-			parameters = {
+			} ELSE_IF roa = {
 				heritage_group_balkan = yes
 				heritage_family_european = yes
 			}
@@ -242,19 +293,20 @@ heritage_tyrrhenian = {
 		tfe = { heritage_tyrrhenian }
 		vanilla_ck3 = { heritage_tyrrhenian }
 	}
-	MOD_DEPENDENT = {
-		IF roa = {
-			parameters = {
+	parameters = {
+		# Copied from heritage_latin
+		housing_olive_oil_demand = yes
+		court_finery_textiles_demand = yes
+		votive_gold_demand = yes
+
+		MOD_DEPENDENT = {
+			IF roa = {
 				heritage_group_latin = yes
 				heritage_family_european = yes
-			}
-		} ELSE_IF tfe = {
-			parameters = {
+			} ELSE_IF tfe = {
 				heritage_group_latin = yes
 				heritage_family_mediterranean = yes
-			}
-		} ELSE_IF wtwsms = {
-			parameters = {
+			} ELSE_IF wtwsms = {
 				heritage_group_romance = yes
 				heritage_family_european = yes
 			}
@@ -274,14 +326,17 @@ heritage_tai = {
 		roa = { heritage_tai }
 		vanilla_ck3 = { heritage_tai }
 	}
-	MOD_DEPENDENT = {
-		IF tfe = {
-			parameters = {
+	parameters = {
+		gilded_temples = yes
+		housing_tea_demand = yes
+		court_finery_silk_demand = yes
+		votive_lacquerware_demand = yes
+
+		MOD_DEPENDENT = {
+			IF tfe = {
 				heritage_group_burmese = yes
 				heritage_family_south_asian = yes
-			}
-		} ELSE_IF wtwsms = {
-			parameters = {
+			} ELSE_IF wtwsms = {
 				heritage_group_greater_indian = yes
 				heritage_family_south_asian = yes
 			}
@@ -293,7 +348,7 @@ heritage_tai = {
 			HERITAGE = heritage_tai
 		}
 	}
-	audio_parameter = european
+	audio_parameter = sea
 }
 
 heritage_palaungic = {
@@ -302,14 +357,18 @@ heritage_palaungic = {
 		roa = { heritage_palaungic }
 		vanilla_ck3 = { heritage_palaungic }
 	}
-	MOD_DEPENDENT = {
-		IF tfe = {
-			parameters = {
+	parameters = {
+		# Copied from heritage_burman
+		gilded_temples = yes
+		housing_tea_demand = yes
+		court_finery_silk_demand = yes
+		votive_gems_demand = yes
+
+		MOD_DEPENDENT = {
+			IF tfe = {
 				heritage_group_burmese = yes
 				heritage_family_south_asian = yes
-			}
-		} ELSE_IF wtwsms = {
-			parameters = {
+			} ELSE_IF wtwsms = {
 				heritage_group_greater_indian = yes
 				heritage_family_south_asian = yes
 			}
@@ -321,7 +380,7 @@ heritage_palaungic = {
 			HERITAGE = heritage_palaungic
 		}
 	}
-	audio_parameter = european
+	audio_parameter = sea
 }
 
 heritage_mon_khmer = { # from Rajas of Asia
@@ -329,12 +388,17 @@ heritage_mon_khmer = { # from Rajas of Asia
 		roa = { heritage_mon_khmer }
 		aep = { heritage_khmer }
 		wtwsms = { heritage_burman } # In WtWSMS, heritage_burman is localized as "Southeast Asian"
+		vanilla_ck3 = { heritage_mon_khmer }
 	}
 	type = heritage
+	parameters = {
+		gilded_temples = yes
+		housing_fruit_demand = yes
+		court_finery_silk_demand = yes
+		votive_gold_demand = yes
 
-	MOD_DEPENDENT = {
-		IF tfe = {
-			parameters = {
+		MOD_DEPENDENT = {
+			IF tfe = {
 				heritage_group_austroasiatic = yes
 				heritage_family_east_asian = yes
 			}
@@ -346,7 +410,7 @@ heritage_mon_khmer = { # from Rajas of Asia
 			HERITAGE = heritage_mon_khmer
 		}
 	}
-	audio_parameter = european
+	audio_parameter = sea
 }
 
 heritage_italic = {
@@ -355,14 +419,17 @@ heritage_italic = {
 		wtwsms = { heritage_italian }
 		vanilla_ck3 = { heritage_italic }
 	}
-	MOD_DEPENDENT = {
-		IF roa = {
-			parameters = {
+	parameters = {
+		# Copied from heritage_latin
+		housing_olive_oil_demand = yes
+		court_finery_textiles_demand = yes
+		votive_gold_demand = yes
+
+		MOD_DEPENDENT = {
+			IF roa = {
 				heritage_group_latin = yes
 				heritage_family_european = yes
-			}
-		} ELSE_IF tfe = {
-			parameters = {
+			} ELSE_IF tfe = {
 				heritage_group_latin = yes
 				heritage_family_mediterranean = yes
 			}
@@ -382,14 +449,19 @@ heritage_frankish = { # To replace assigned Latin heritage group/family in TFE/R
 		wtwsms = { heritage_frankish }
 		vanilla_ck3 = { heritage_frankish }
 	}
-	MOD_DEPENDENT = {
-		IF tfe = {
-			parameters = {
+	parameters = {
+		cloth_mordant_alum = yes
+		fur_trimmed_finery = yes
+		castle_wine_demand = yes
+		housing_olive_oil_demand = yes
+		court_finery_furs_demand = yes
+		votive_gold_demand = yes
+
+		MOD_DEPENDENT = {
+			IF tfe = {
 				heritage_group_germanic = yes
 				heritage_family_northern = yes
-			}
-		} ELSE_IF roa = {
-			parameters = {
+			} ELSE_IF roa = {
 				heritage_group_germanic = yes
 				heritage_family_european = yes
 			}
@@ -409,26 +481,26 @@ heritage_venetic = {
 		tfe = { heritage_venetic }
 		vanilla_ck3 = { heritage_venetic }
     }
-
-	type = heritage
-	MOD_DEPENDENT = {
-		IF roa = {
-			parameters = {
+	parameters = {
+		# Copied from heritage_latin
+		housing_olive_oil_demand = yes
+		court_finery_textiles_demand = yes
+		votive_gold_demand = yes
+		
+		MOD_DEPENDENT = {
+			IF roa = {
 				heritage_group_latin = yes
 				heritage_family_european = yes
-			}
-		} ELSE_IF tfe = {
-			parameters = {
+			} ELSE_IF tfe = {
 				heritage_group_latin = yes
 				heritage_family_mediterranean = yes
-			}
-		} ELSE_IF wtwsms = {
-			parameters = {
+			} ELSE_IF wtwsms = {
 				heritage_group_romance = yes
 				heritage_family_european = yes
 			}
 		}
 	}
+	type = heritage
 
 	is_shown = {
 		heritage_is_shown_trigger = {
@@ -451,9 +523,14 @@ heritage_iberian = {
 			HERITAGE = heritage_iberian
 		}
 	}
-	MOD_DEPENDENT = {
-		IF roa = {
-			parameters = {
+	parameters = {
+		castle_wine_demand = yes
+		housing_olive_oil_demand = yes
+		court_finery_textiles_demand = yes
+		votive_silver_demand = yes
+
+		MOD_DEPENDENT = {
+			IF roa = {
 				heritage_group_iberian = yes
 				heritage_family_european = yes
 			}
@@ -475,9 +552,16 @@ heritage_byzantine = {
 			HERITAGE = heritage_byzantine
 		}
 	}
-	MOD_DEPENDENT = {
-		IF roa = {
-			parameters = {
+	parameters = {
+		fur_trimmed_finery = yes
+		castle_wine_demand = yes
+		housing_olive_oil_demand = yes
+		court_finery_silk_demand = yes
+		votive_incense_demand = yes
+		hetaireia_guard = yes
+
+		MOD_DEPENDENT = {
+			IF roa = {
 				heritage_group_balkan = yes
 				heritage_family_west_asian = yes
 				heritage_family_european = yes
@@ -500,9 +584,14 @@ heritage_magyar = {
 			HERITAGE = heritage_magyar
 		}
 	}
-	MOD_DEPENDENT = {
-		IF roa = {
-			parameters = {
+	parameters = {
+		imported_war_horses = yes
+		housing_cheese_demand = yes
+		court_finery_furs_demand = yes
+		votive_silver_demand = yes
+
+		MOD_DEPENDENT = {
+			IF roa = {
 				heritage_group_steppe = yes
 				heritage_group_ugro_permian = yes
 				heritage_family_eurasian = yes
@@ -525,9 +614,15 @@ heritage_south_slavic = {
 			HERITAGE = heritage_south_slavic
 		}
 	}
-	MOD_DEPENDENT = {
-		IF roa = {
-			parameters = {
+	parameters = {
+		fur_trimmed_finery = yes
+		dyed_finery_demand = yes
+		housing_cheese_demand = yes
+		court_finery_textiles_demand = yes
+		votive_silver_demand = yes
+
+		MOD_DEPENDENT = {
+			IF roa = {
 				heritage_group_central_european = yes
 				heritage_group_balkan = yes
 				heritage_family_european = yes
@@ -550,9 +645,13 @@ heritage_vlach = {
 			HERITAGE = heritage_vlach
 		}
 	}
-	MOD_DEPENDENT = {
-		IF roa = {
-			parameters = {
+	parameters = {
+		housing_cheese_demand = yes
+		court_finery_textiles_demand = yes
+		votive_silver_demand = yes
+
+		MOD_DEPENDENT = {
+			IF roa = {
 				heritage_group_balkan = yes
 				heritage_family_european = yes
 			}
@@ -574,9 +673,13 @@ heritage_caucasian = {
 			HERITAGE = heritage_caucasian
 		}
 	}
-	MOD_DEPENDENT = {
-		IF roa = {
-			parameters = {
+	parameters = {
+		housing_fruit_demand = yes
+		court_finery_textiles_demand = yes
+		votive_silver_demand = yes
+
+		MOD_DEPENDENT = {
+			IF roa = {
 				heritage_group_iranian = yes
 				heritage_group_levantine = yes
 				heritage_family_caucasian = yes
@@ -588,106 +691,6 @@ heritage_caucasian = {
 	audio_parameter = european
 }
 
-# TFE doesn't give group/family parameters for this heritage, despite using it in code, so set this up to replace TFE's definition with one that mimics the Turkic heritage, which their base game Hun culture uses. Just adding this to get rid of converter error until TFE handles it.
-heritage_hunnic = {
-    REPLACED_BY = {
-		roa = { heritage_hunnic }
-		wtwsms = { heritage_hunnic }
-		vanilla_ck3 = { heritage_hunnic }
-	}
-	type = heritage
-	is_shown = {
-		heritage_is_shown_trigger = {
-			HERITAGE = heritage_hunnic
-		}
-	}
-	audio_parameter = european
-
-	MOD_DEPENDENT = {
-		IF tfe = {
-			parameters = {
-				heritage_group_turkic = yes
-				heritage_family_steppe = yes
-			}
-		}
-	}
-}
-
-# TFE added this heritage but forgot to give it a family parameter, so adding it here to get rid of converter error. Replacing with heritage_latin when not using TFE to prevent a random unused heritage from being loaded.
-heritage_gallo_rhaetian_latin = {
-    REPLACED_BY = {
-		roa = { heritage_latin }
-		wtwsms = { heritage_latin }
-		vanilla_ck3 = { heritage_latin }
-	}
-	type = heritage
-	is_shown = {
-		heritage_is_shown_trigger = {
-			HERITAGE = heritage_gallo_rhaetian_latin
-		}
-	}
-	audio_parameter = european
-
-	MOD_DEPENDENT = {
-		IF tfe = {
-			parameters = {
-				heritage_group_latin = yes
-				heritage_family_mediterranean = yes
-			}
-		}
-	}
-}
-
-# TFE added this heritage but forgot to give it a family parameter, so adding it here to get rid of converter error. Replacing with heritage_latin when not using TFE to prevent a random unused heritage from being loaded.
-heritage_british_latin = {
-    REPLACED_BY = {
-		roa = { heritage_latin }
-		wtwsms = { heritage_latin }
-		vanilla_ck3 = { heritage_latin }
-	}
-	type = heritage
-	is_shown = {
-		heritage_is_shown_trigger = {
-			HERITAGE = heritage_british_latin
-		}
-	}
-	audio_parameter = european
-
-	MOD_DEPENDENT = {
-		IF tfe = {
-			parameters = {
-				heritage_group_latin = yes
-				heritage_family_mediterranean = yes
-			}
-		}
-	}
-}
-
-# TFE added this heritage but forgot to give it a family parameter, so adding it here to get rid of converter error. Replacing with heritage_latin when not using TFE to prevent a random unused heritage from being loaded.
-heritage_occitan = {
-    REPLACED_BY = {
-		roa = { heritage_latin }
-		wtwsms = { heritage_latin }
-		vanilla_ck3 = { heritage_latin }
-	}
-	type = heritage
-	is_shown = {
-		heritage_is_shown_trigger = {
-			HERITAGE = heritage_occitan
-		}
-	}
-	audio_parameter = european
-
-	MOD_DEPENDENT = {
-		IF tfe = {
-			parameters = {
-				heritage_group_latin = yes
-				heritage_family_mediterranean = yes
-			}
-		}
-	}
-}
-
 heritage_loloish = {
     REPLACED_BY = {
     	tfe = { heritage_loloish }
@@ -696,9 +699,14 @@ heritage_loloish = {
     	vanilla_ck3 = { heritage_loloish }
     }
 
-	MOD_DEPENDENT = {
-		IF @[wtwsms|tfe] = {
-			parameters = {
+	parameters = {
+		# Copied from heritage_tai
+		housing_tea_demand = yes
+		court_finery_silk_demand = yes
+		votive_lacquerware_demand = yes
+
+		MOD_DEPENDENT = {
+			IF @[wtwsms|tfe] = {
 				heritage_group_lolo_burmese = yes
 				heritage_family_east_asian = yes
 			}
@@ -722,16 +730,19 @@ heritage_baiyue = {
     	vanilla_ck3 = { heritage_baiyue }
     }
 
-	MOD_DEPENDENT = {
-		IF wtwsms = {
-			parameters = {
+	parameters = {
+		# Copied from heritage_viet
+		housing_tea_demand = yes
+		court_finery_silk_demand = yes
+		votive_incense_demand = yes
+
+		MOD_DEPENDENT = {
+			IF wtwsms = {
 				heritage_group_greater_chinese = yes
 				heritage_family_east_asian = yes
 				heritage_family_southeast_asian = yes
 			}
-		}
-		ELSE_IF tfe = {
-			parameters = {
+			ELSE_IF tfe = {
 				heritage_group_chinese = yes
 				heritage_family_east_asian = yes
 			}
@@ -755,15 +766,18 @@ heritage_dongyi = {
     	vanilla_ck3 = { heritage_dongyi }
     }
 
-	MOD_DEPENDENT = {
-		IF wtwsms = {
-			parameters = {
+	parameters = {
+		# Copied from heritage_chinese
+		housing_tea_demand = yes
+		court_finery_silk_demand = yes
+		votive_incense_demand = yes
+
+		MOD_DEPENDENT = {
+			IF wtwsms = {
 				heritage_group_greater_chinese = yes
 				heritage_family_east_asian = yes
 			}
-		}
-		ELSE_IF tfe = {
-			parameters = {
+			ELSE_IF tfe = {
 				heritage_group_chinese = yes
 				heritage_family_east_asian = yes
 			}
@@ -787,15 +801,18 @@ heritage_alasiyan = {
     	vanilla_ck3 = { heritage_alasiyan }
     }
 
-	MOD_DEPENDENT = {
-		IF wtwsms = {
-			parameters = {
+	parameters = {
+		# Copied from heritage_phoenician
+		housing_olive_oil_demand = yes
+		court_finery_textiles_demand = yes
+		votive_ivory_demand = yes
+
+		MOD_DEPENDENT = {
+			IF wtwsms = {
 				heritage_group_west_asian = yes
 				heritage_family_west_asian = yes
 			}
-		}
-		ELSE_IF tfe = {
-			parameters = {
+			ELSE_IF tfe = {
 				heritage_group_levantine = yes
 				heritage_family_middle_eastern = yes
 			}
@@ -815,9 +832,127 @@ heritage_alasiyan = {
 ###############
 ## TFE FIXES ##
 ###############
+# TFE added this heritage but forgot to give it a family parameter, so adding it here to get rid of converter error. Replacing with heritage_latin when not using TFE to prevent a random unused heritage from being loaded.
+heritage_gallo_rhaetian_latin = {
+    REPLACED_BY = {
+		roa = { heritage_latin }
+		wtwsms = { heritage_latin }
+		vanilla_ck3 = { heritage_latin }
+	}
+	type = heritage
+	is_shown = {
+		heritage_is_shown_trigger = {
+			HERITAGE = heritage_gallo_rhaetian_latin
+		}
+	}
+	audio_parameter = european
+	parameters = {
+		# Not sure what would be best, so just copied heritage_latin for now
+		housing_olive_oil_demand = yes
+		court_finery_textiles_demand = yes
+		votive_gold_demand = yes
+
+		MOD_DEPENDENT = {
+			IF tfe = {
+				heritage_group_latin = yes
+				heritage_family_mediterranean = yes
+			}
+		}
+	}
+}
+
+# TFE added this heritage but forgot to give it a family parameter, so adding it here to get rid of converter error. Replacing with heritage_latin when not using TFE to prevent a random unused heritage from being loaded.
+heritage_british_latin = {
+    REPLACED_BY = {
+		roa = { heritage_latin }
+		wtwsms = { heritage_latin }
+		vanilla_ck3 = { heritage_latin }
+	}
+	type = heritage
+	is_shown = {
+		heritage_is_shown_trigger = {
+			HERITAGE = heritage_british_latin
+		}
+	}
+	audio_parameter = european
+	parameters = {
+		# Not sure what would be best, so just copied heritage_latin for now
+		housing_olive_oil_demand = yes
+		court_finery_textiles_demand = yes
+		votive_gold_demand = yes
+
+		MOD_DEPENDENT = {
+			IF tfe = {
+				heritage_group_latin = yes
+				heritage_family_mediterranean = yes
+			}
+		}
+	}
+}
+
+# TFE added this heritage but forgot to give it a family parameter, so adding it here to get rid of converter error. Replacing with heritage_latin when not using TFE to prevent a random unused heritage from being loaded.
+heritage_occitan = {
+    REPLACED_BY = {
+		roa = { heritage_latin }
+		wtwsms = { heritage_latin }
+		vanilla_ck3 = { heritage_latin }
+	}
+	type = heritage
+	is_shown = {
+		heritage_is_shown_trigger = {
+			HERITAGE = heritage_occitan
+		}
+	}
+	audio_parameter = european
+	parameters = {
+		# Not sure what would be best, so just copied heritage_latin for now
+		housing_olive_oil_demand = yes
+		court_finery_textiles_demand = yes
+		votive_gold_demand = yes
+
+		MOD_DEPENDENT = {
+			IF tfe = {
+				heritage_group_latin = yes
+				heritage_family_mediterranean = yes
+			}
+		}
+	}
+}
+
 # The following heritage definitions are mainly just to suppress errors when converting to 1.19.0.6 TFE. These should probably be removed once they are properly added back in TFE.
 ## Since most of these heritages will likely exist in other mods/base game, these are just copying 1.17 TFE's definition, will keep all parameters exactly the same, and just make sure that it's replaced in every mod except TFE.
 ## Some of these have heritage_group_fallback/heritage_family_fallback, which are just being used as fallbacks for error suppression. Neither TFE nor the converter have cultures that use those heritages, so there's no need to add a lot of new groups/families if nothing is using them.
+
+## These heritages aren't getting the trade good parameters the rest are since these are all in the base game, so will already be setup when not using TFE. Once TFE gets updated to 1.21, just need to double check all of this.
+
+# TFE doesn't give group/family parameters for this heritage, despite using it in code, so set this up to replace TFE's definition with one that mimics the Turkic heritage, which their base game Hun culture uses. Just adding this to get rid of converter error until TFE handles it.
+heritage_hunnic = {
+    REPLACED_BY = {
+		roa = { heritage_hunnic }
+		wtwsms = { heritage_hunnic }
+		vanilla_ck3 = { heritage_hunnic }
+	}
+	type = heritage
+	is_shown = {
+		heritage_is_shown_trigger = {
+			HERITAGE = heritage_hunnic
+		}
+	}
+	audio_parameter = european
+	parameters = {
+		housing_cheese_demand = yes
+		court_finery_furs_demand = yes
+		votive_gold_demand = yes
+
+		MOD_DEPENDENT = {
+			IF tfe = {
+				heritage_group_turkic = yes
+				heritage_family_steppe = yes
+			}
+		}
+	}
+}
+
 heritage_phoenician = { # Copied TFE's heritage_levantine, since that's what they use
     REPLACED_BY = {
 		roa = { heritage_phoenician }
