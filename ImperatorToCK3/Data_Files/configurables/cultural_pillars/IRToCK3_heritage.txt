@@ -1,4 +1,6 @@
 # Add mod-specific stuff inside MOD_DEPENDENT = { IF @[wtwsms] = {} } blocks.
+# MOD_DEPENDENT blocks can NOT be put inside the `parameters` blocks. So, if you are setting up parameters for a heritage and want them to change, even slightly, depending on using certain mods, then separate `parameters` blocks must be setup for each mod option in the MOD_DEPENDENT block.
+
 # WtWSMS uses (broadest->specific): heritage_family (multiple allowed) -> heritage_group (multiple allowed); optionally also allows heritage_kulturbund (multiple allowed)
 # ROA uses (broadest->specific): heritage_family (multiple allowed) -> heritage_group (multiple allowed); optionally also allows heritage_kulturbund
 # TFE uses (broadest->specific): heritage_family -> heritage_group
@@ -26,19 +28,31 @@ heritage_nuragic = {
     	tfe = { heritage_nuragic }
     	vanilla_ck3 = { heritage_nuragic }
     }
-	parameters = {
-		# Copied from heritage_latin
-		housing_olive_oil_demand = yes
-		court_finery_textiles_demand = yes
-		votive_copper_demand = yes # They seem to have made votive bronze swords
-
-		MOD_DEPENDENT = {
-			IF @[roa|wtwsms] = {
+	MOD_DEPENDENT = {
+		IF @[roa|wtwsms] = {
+			parameters = {
+				# Copied from heritage_latin
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_copper_demand = yes # They seem to have made votive bronze swords
 				heritage_group_nuragic = yes
 				heritage_family_european = yes
-			} ELSE_IF tfe = {
+			}
+		} ELSE_IF tfe = {
+			parameters = {
+				# Copied from heritage_latin
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_copper_demand = yes # They seem to have made votive bronze swords
 				heritage_group_nuragic = yes
 				heritage_family_mediterranean = yes
+			}
+		} ELSE = {
+			parameters = {
+				# Copied from heritage_latin
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_copper_demand = yes # They seem to have made votive bronze swords
 			}
 		}
 	}
@@ -56,24 +70,41 @@ heritage_anatolian = {
 		tfe = { heritage_anatolian }
 		vanilla_ck3 = { heritage_anatolian }
 	}
-	parameters = {
-		# Copied from heritage_byzantine
-		housing_olive_oil_demand = yes
-		court_finery_silk_demand = yes
-		votive_incense_demand = yes
-
-		MOD_DEPENDENT = {
-			IF roa = {
+	MOD_DEPENDENT = {
+		IF roa = {
+			parameters = {
+				# Copied from heritage_byzantine
+				housing_olive_oil_demand = yes
+				court_finery_silk_demand = yes
+				votive_incense_demand = yes
 				heritage_group_anatolian = yes
 				heritage_family_european = yes
-			} ELSE_IF tfe = {
+			}
+		} ELSE_IF tfe = {
+			parameters = {
+				# Copied from heritage_byzantine
+				housing_olive_oil_demand = yes
+				court_finery_silk_demand = yes
+				votive_incense_demand = yes
 				heritage_group_balko_anatolian = yes
 				heritage_family_mediterranean = yes
 			}
-			ELSE_IF wtwsms = {
+		} ELSE_IF wtwsms = {
+			parameters = {
+				# Copied from heritage_byzantine
+				housing_olive_oil_demand = yes
+				court_finery_silk_demand = yes
+				votive_incense_demand = yes
 				heritage_group_balko_anatolian = yes
 				heritage_family_european = yes
 				heritage_family_west_asian = yes
+			}
+		} ELSE = {
+			parameters = {
+				# Copied from heritage_byzantine
+				housing_olive_oil_demand = yes
+				court_finery_silk_demand = yes
+				votive_incense_demand = yes
 			}
 		}
 	}
@@ -91,20 +122,34 @@ heritage_gaulish = {
     REPLACED_BY = {
 		vanilla_ck3 = { heritage_gaulish }
 	}
-	parameters = {
-		# Copied from heritage_brythonic
-		war_paint_dyes_demand = yes
-		housing_cheese_demand = yes
-		court_finery_furs_demand = yes
-		votive_copper_demand = yes
-
-		MOD_DEPENDENT = {
-			IF @[roa|wtwsms] = {
+	MOD_DEPENDENT = {
+		IF @[roa|wtwsms] = {
+			parameters = {
+				# Copied from heritage_brythonic
+				war_paint_dyes_demand = yes
+				housing_cheese_demand = yes
+				court_finery_furs_demand = yes
+				votive_copper_demand = yes
 				heritage_group_celtic = yes
 				heritage_family_european = yes
-			} ELSE_IF tfe = {
+			}
+		} ELSE_IF tfe = {
+			parameters = {
+				# Copied from heritage_brythonic
+				war_paint_dyes_demand = yes
+				housing_cheese_demand = yes
+				court_finery_furs_demand = yes
+				votive_copper_demand = yes
 				heritage_group_latin = yes
 				heritage_family_mediterranean = yes
+			}
+		} ELSE = {
+			parameters = {
+				# Copied from heritage_brythonic
+				war_paint_dyes_demand = yes
+				housing_cheese_demand = yes
+				court_finery_furs_demand = yes
+				votive_copper_demand = yes
 			}
 		}
 	}
@@ -122,17 +167,24 @@ heritage_iberian_celtic = { # https://en.wikipedia.org/wiki/List_of_ancient_Celt
 		tfe = { heritage_celtiberian }
 		vanilla_ck3 = { heritage_iberian_celtic }
 	}
-	parameters = {
-		# Copied from heritage_brythonic
-		war_paint_dyes_demand = yes
-		housing_cheese_demand = yes
-		court_finery_furs_demand = yes
-		votive_copper_demand = yes
-
-		MOD_DEPENDENT = {
-			IF @[roa|wtwsms] = {
+	MOD_DEPENDENT = {
+		IF @[roa|wtwsms] = {
+			parameters = {
+				# Copied from heritage_brythonic
+				war_paint_dyes_demand = yes
+				housing_cheese_demand = yes
+				court_finery_furs_demand = yes
+				votive_copper_demand = yes
 				heritage_group_celtic = yes
 				heritage_family_european = yes
+			}
+		} ELSE = {
+			parameters = {
+				# Copied from heritage_brythonic
+				war_paint_dyes_demand = yes
+				housing_cheese_demand = yes
+				court_finery_furs_demand = yes
+				votive_copper_demand = yes
 			}
 		}
 	}
@@ -150,19 +202,31 @@ heritage_punic = {
 		tfe = { heritage_punic }
 		vanilla_ck3 = { heritage_punic heritage_phoenician }
 	}
-	parameters = {
-		# Copied from heritage_phoenician
-		housing_olive_oil_demand = yes
-		court_finery_textiles_demand = yes
-		votive_ivory_demand = yes
-
-		MOD_DEPENDENT = {
-			IF @[roa|tfe] = {
+	MOD_DEPENDENT = {
+		IF @[roa|tfe] = {
+			parameters = {
+				# Copied from heritage_phoenician
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_ivory_demand = yes
 				heritage_group_levantine = yes
 				heritage_family_middle_eastern = yes
-			} ELSE_IF wtwsms = {
+			}
+		} ELSE_IF wtwsms = {
+			parameters = {
+				# Copied from heritage_phoenician
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_ivory_demand = yes
 				heritage_group_west_asian = yes
 				heritage_family_west_asian = yes
+			}
+		} ELSE = {
+			parameters = {
+				# Copied from heritage_phoenician
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_ivory_demand = yes
 			}
 		}
 	}
@@ -181,19 +245,31 @@ heritage_romano_british = {
 		wtwsms = { heritage_romano_british }
 		vanilla_ck3 = { heritage_romano_british }
 	}
-	parameters = {
-		# Not sure what would be best, so just copied heritage_latin for now
-		housing_olive_oil_demand = yes
-		court_finery_textiles_demand = yes
-		votive_gold_demand = yes
-
-		MOD_DEPENDENT = {
-			IF roa = {
+	MOD_DEPENDENT = {
+		IF roa = {
+			parameters = {
+				# Not sure what would be best, so just copied heritage_latin for now
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 				heritage_group_celtic = yes # Romano-British, historically, were likely native Britons who began adopting Roman culture
 				heritage_family_european = yes
-			} ELSE_IF tfe = {
+			}
+		} ELSE_IF tfe = {
+			parameters = {
+				# Not sure what would be best, so just copied heritage_latin for now
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 				heritage_group_celtic = yes # Romano-British, historically, were likely native Britons who began adopting Roman culture
 				heritage_family_northern = yes
+			}
+		} ELSE = {
+			parameters = {
+				# Not sure what would be best, so just copied heritage_latin for now
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 			}
 		}
 	}
@@ -211,19 +287,31 @@ heritage_romano_germanic = {
 		tfe = { heritage_romano_germanic }
 		vanilla_ck3 = { heritage_romano_germanic }
 	}
-	parameters = {
-		# Not sure what would be best, so just copied heritage_latin for now
-		housing_olive_oil_demand = yes
-		court_finery_textiles_demand = yes
-		votive_gold_demand = yes
-
-		MOD_DEPENDENT = {
-			IF @[roa|wtwsms] = {
+	MOD_DEPENDENT = {
+		IF @[roa|wtwsms] = {
+			parameters = {
+				# Not sure what would be best, so just copied heritage_latin for now
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 				heritage_group_germanic = yes # Historically, the Romano-Germanic peoples would have been Germanic peoples who began adopting Roman culture.
 				heritage_family_european = yes
-			} ELSE_IF tfe = {
+			}
+		} ELSE_IF tfe = {
+			parameters = {
+				# Not sure what would be best, so just copied heritage_latin for now
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 				heritage_group_germanic = yes # Historically, the Romano-Germanic peoples would have been Germanic peoples who began adopting Roman culture.
 				heritage_family_northern = yes
+			}
+		} ELSE = {
+			parameters = {
+				# Not sure what would be best, so just copied heritage_latin for now
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 			}
 		}
 	}
@@ -263,19 +351,31 @@ heritage_thracian = {
 		tfe = { heritage_daco_thracian }
 		vanilla_ck3 = { heritage_thracian }
 	}
-	parameters = {
-		# Copied from heritage_byzantine
-		housing_olive_oil_demand = yes
-		court_finery_silk_demand = yes
-		votive_incense_demand = yes
-
-		MOD_DEPENDENT = {
-			IF wtwsms = {
+	MOD_DEPENDENT = {
+		IF wtwsms = {
+			parameters = {
+				# Copied from heritage_byzantine
+				housing_olive_oil_demand = yes
+				court_finery_silk_demand = yes
+				votive_incense_demand = yes
 				heritage_group_balko_anatolian = yes
 				heritage_family_european = yes
-			} ELSE_IF roa = {
+			}
+		} ELSE_IF roa = {
+			parameters = {
+				# Copied from heritage_byzantine
+				housing_olive_oil_demand = yes
+				court_finery_silk_demand = yes
+				votive_incense_demand = yes
 				heritage_group_balkan = yes
 				heritage_family_european = yes
+			}
+		} ELSE = {
+			parameters = {
+				# Copied from heritage_byzantine
+				housing_olive_oil_demand = yes
+				court_finery_silk_demand = yes
+				votive_incense_demand = yes
 			}
 		}
 	}
@@ -293,22 +393,40 @@ heritage_tyrrhenian = {
 		tfe = { heritage_tyrrhenian }
 		vanilla_ck3 = { heritage_tyrrhenian }
 	}
-	parameters = {
-		# Copied from heritage_latin
-		housing_olive_oil_demand = yes
-		court_finery_textiles_demand = yes
-		votive_gold_demand = yes
-
-		MOD_DEPENDENT = {
-			IF roa = {
+	MOD_DEPENDENT = {
+		IF roa = {
+			parameters = {
+				# Copied from heritage_latin
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 				heritage_group_latin = yes
 				heritage_family_european = yes
-			} ELSE_IF tfe = {
+			}
+		} ELSE_IF tfe = {
+			parameters = {
+				# Copied from heritage_latin
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 				heritage_group_latin = yes
 				heritage_family_mediterranean = yes
-			} ELSE_IF wtwsms = {
+			}
+		} ELSE_IF wtwsms = {
+			parameters = {
+				# Copied from heritage_latin
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 				heritage_group_romance = yes
 				heritage_family_european = yes
+			}
+		} ELSE = {
+			parameters = {
+				# Copied from heritage_latin
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 			}
 		}
 	}
@@ -326,19 +444,31 @@ heritage_tai = {
 		roa = { heritage_tai }
 		vanilla_ck3 = { heritage_tai }
 	}
-	parameters = {
-		gilded_temples = yes
-		housing_tea_demand = yes
-		court_finery_silk_demand = yes
-		votive_lacquerware_demand = yes
-
-		MOD_DEPENDENT = {
-			IF tfe = {
+	MOD_DEPENDENT = {
+		IF tfe = {
+			parameters = {
+				gilded_temples = yes
+				housing_tea_demand = yes
+				court_finery_silk_demand = yes
+				votive_lacquerware_demand = yes
 				heritage_group_burmese = yes
 				heritage_family_south_asian = yes
-			} ELSE_IF wtwsms = {
+			}
+		} ELSE_IF wtwsms = {
+			parameters = {
+				gilded_temples = yes
+				housing_tea_demand = yes
+				court_finery_silk_demand = yes
+				votive_lacquerware_demand = yes
 				heritage_group_greater_indian = yes
 				heritage_family_south_asian = yes
+			}
+		} ELSE = {
+			parameters = {
+				gilded_temples = yes
+				housing_tea_demand = yes
+				court_finery_silk_demand = yes
+				votive_lacquerware_demand = yes
 			}
 		}
 	}
@@ -357,20 +487,34 @@ heritage_palaungic = {
 		roa = { heritage_palaungic }
 		vanilla_ck3 = { heritage_palaungic }
 	}
-	parameters = {
-		# Copied from heritage_burman
-		gilded_temples = yes
-		housing_tea_demand = yes
-		court_finery_silk_demand = yes
-		votive_gems_demand = yes
-
-		MOD_DEPENDENT = {
-			IF tfe = {
+	MOD_DEPENDENT = {
+		IF tfe = {
+			parameters = {
+				# Copied from heritage_burman
+				gilded_temples = yes
+				housing_tea_demand = yes
+				court_finery_silk_demand = yes
+				votive_gems_demand = yes
 				heritage_group_burmese = yes
 				heritage_family_south_asian = yes
-			} ELSE_IF wtwsms = {
+			}
+		} ELSE_IF wtwsms = {
+			parameters = {
+				# Copied from heritage_burman
+				gilded_temples = yes
+				housing_tea_demand = yes
+				court_finery_silk_demand = yes
+				votive_gems_demand = yes
 				heritage_group_greater_indian = yes
 				heritage_family_south_asian = yes
+			}
+		} ELSE = {
+			parameters = {
+				# Copied from heritage_burman
+				gilded_temples = yes
+				housing_tea_demand = yes
+				court_finery_silk_demand = yes
+				votive_gems_demand = yes
 			}
 		}
 	}
@@ -391,16 +535,23 @@ heritage_mon_khmer = { # from Rajas of Asia
 		vanilla_ck3 = { heritage_mon_khmer }
 	}
 	type = heritage
-	parameters = {
-		gilded_temples = yes
-		housing_fruit_demand = yes
-		court_finery_silk_demand = yes
-		votive_gold_demand = yes
 
-		MOD_DEPENDENT = {
-			IF tfe = {
+	MOD_DEPENDENT = {
+		IF tfe = {
+			parameters = {
+				gilded_temples = yes
+				housing_fruit_demand = yes
+				court_finery_silk_demand = yes
+				votive_gold_demand = yes
 				heritage_group_austroasiatic = yes
 				heritage_family_east_asian = yes
+			}
+		} ELSE = {
+			parameters = {
+				gilded_temples = yes
+				housing_fruit_demand = yes
+				court_finery_silk_demand = yes
+				votive_gold_demand = yes
 			}
 		}
 	}
@@ -419,19 +570,31 @@ heritage_italic = {
 		wtwsms = { heritage_italian }
 		vanilla_ck3 = { heritage_italic }
 	}
-	parameters = {
-		# Copied from heritage_latin
-		housing_olive_oil_demand = yes
-		court_finery_textiles_demand = yes
-		votive_gold_demand = yes
-
-		MOD_DEPENDENT = {
-			IF roa = {
+	MOD_DEPENDENT = {
+		IF roa = {
+			parameters = {
+				# Copied from heritage_latin
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 				heritage_group_latin = yes
 				heritage_family_european = yes
-			} ELSE_IF tfe = {
+			}
+		} ELSE_IF tfe = {
+			parameters = {
+				# Copied from heritage_latin
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 				heritage_group_latin = yes
 				heritage_family_mediterranean = yes
+			}
+		} ELSE = {
+			parameters = {
+				# Copied from heritage_latin
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 			}
 		}
 	}
@@ -449,21 +612,37 @@ heritage_frankish = { # To replace assigned Latin heritage group/family in TFE/R
 		wtwsms = { heritage_frankish }
 		vanilla_ck3 = { heritage_frankish }
 	}
-	parameters = {
-		cloth_mordant_alum = yes
-		fur_trimmed_finery = yes
-		castle_wine_demand = yes
-		housing_olive_oil_demand = yes
-		court_finery_furs_demand = yes
-		votive_gold_demand = yes
-
-		MOD_DEPENDENT = {
-			IF tfe = {
+	MOD_DEPENDENT = {
+		IF tfe = {
+			parameters = {
+				cloth_mordant_alum = yes
+				fur_trimmed_finery = yes
+				castle_wine_demand = yes
+				housing_olive_oil_demand = yes
+				court_finery_furs_demand = yes
+				votive_gold_demand = yes
 				heritage_group_germanic = yes
 				heritage_family_northern = yes
-			} ELSE_IF roa = {
+			}
+		} ELSE_IF roa = {
+			parameters = {
+				cloth_mordant_alum = yes
+				fur_trimmed_finery = yes
+				castle_wine_demand = yes
+				housing_olive_oil_demand = yes
+				court_finery_furs_demand = yes
+				votive_gold_demand = yes
 				heritage_group_germanic = yes
 				heritage_family_european = yes
+			}
+		} ELSE = {
+			parameters = {
+				cloth_mordant_alum = yes
+				fur_trimmed_finery = yes
+				castle_wine_demand = yes
+				housing_olive_oil_demand = yes
+				court_finery_furs_demand = yes
+				votive_gold_demand = yes
 			}
 		}
 	}
@@ -481,26 +660,44 @@ heritage_venetic = {
 		tfe = { heritage_venetic }
 		vanilla_ck3 = { heritage_venetic }
     }
-	parameters = {
-		# Copied from heritage_latin
-		housing_olive_oil_demand = yes
-		court_finery_textiles_demand = yes
-		votive_gold_demand = yes
-		
-		MOD_DEPENDENT = {
-			IF roa = {
+	type = heritage
+	MOD_DEPENDENT = {
+		IF roa = {
+			parameters = {
+				# Copied from heritage_latin
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 				heritage_group_latin = yes
 				heritage_family_european = yes
-			} ELSE_IF tfe = {
+			}
+		} ELSE_IF tfe = {
+			parameters = {
+				# Copied from heritage_latin
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 				heritage_group_latin = yes
 				heritage_family_mediterranean = yes
-			} ELSE_IF wtwsms = {
+			}
+		} ELSE_IF wtwsms = {
+			parameters = {
+				# Copied from heritage_latin
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 				heritage_group_romance = yes
 				heritage_family_european = yes
 			}
+		} ELSE = {
+			parameters = {
+				# Copied from heritage_latin
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
+			}
 		}
 	}
-	type = heritage
 
 	is_shown = {
 		heritage_is_shown_trigger = {
@@ -523,16 +720,22 @@ heritage_iberian = {
 			HERITAGE = heritage_iberian
 		}
 	}
-	parameters = {
-		castle_wine_demand = yes
-		housing_olive_oil_demand = yes
-		court_finery_textiles_demand = yes
-		votive_silver_demand = yes
-
-		MOD_DEPENDENT = {
-			IF roa = {
+	MOD_DEPENDENT = {
+		IF roa = {
+			parameters = {
+				castle_wine_demand = yes
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_silver_demand = yes
 				heritage_group_iberian = yes
 				heritage_family_european = yes
+			}
+		} ELSE = {
+			parameters = {
+				castle_wine_demand = yes
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_silver_demand = yes
 			}
 		}
 	}
@@ -552,19 +755,27 @@ heritage_byzantine = {
 			HERITAGE = heritage_byzantine
 		}
 	}
-	parameters = {
-		fur_trimmed_finery = yes
-		castle_wine_demand = yes
-		housing_olive_oil_demand = yes
-		court_finery_silk_demand = yes
-		votive_incense_demand = yes
-		hetaireia_guard = yes
-
-		MOD_DEPENDENT = {
-			IF roa = {
+	MOD_DEPENDENT = {
+		IF roa = {
+			parameters = {
+				fur_trimmed_finery = yes
+				castle_wine_demand = yes
+				housing_olive_oil_demand = yes
+				court_finery_silk_demand = yes
+				votive_incense_demand = yes
+				hetaireia_guard = yes
 				heritage_group_balkan = yes
 				heritage_family_west_asian = yes
 				heritage_family_european = yes
+			}
+		} ELSE = {
+			parameters = {
+				fur_trimmed_finery = yes
+				castle_wine_demand = yes
+				housing_olive_oil_demand = yes
+				court_finery_silk_demand = yes
+				votive_incense_demand = yes
+				hetaireia_guard = yes
 			}
 		}
 	}
@@ -584,17 +795,23 @@ heritage_magyar = {
 			HERITAGE = heritage_magyar
 		}
 	}
-	parameters = {
-		imported_war_horses = yes
-		housing_cheese_demand = yes
-		court_finery_furs_demand = yes
-		votive_silver_demand = yes
-
-		MOD_DEPENDENT = {
-			IF roa = {
+	MOD_DEPENDENT = {
+		IF roa = {
+			parameters = {
+				imported_war_horses = yes
+				housing_cheese_demand = yes
+				court_finery_furs_demand = yes
+				votive_silver_demand = yes
 				heritage_group_steppe = yes
 				heritage_group_ugro_permian = yes
 				heritage_family_eurasian = yes
+			}
+		} ELSE = {
+			parameters = {
+				imported_war_horses = yes
+				housing_cheese_demand = yes
+				court_finery_furs_demand = yes
+				votive_silver_demand = yes
 			}
 		}
 	}
@@ -614,18 +831,25 @@ heritage_south_slavic = {
 			HERITAGE = heritage_south_slavic
 		}
 	}
-	parameters = {
-		fur_trimmed_finery = yes
-		dyed_finery_demand = yes
-		housing_cheese_demand = yes
-		court_finery_textiles_demand = yes
-		votive_silver_demand = yes
-
-		MOD_DEPENDENT = {
-			IF roa = {
+	MOD_DEPENDENT = {
+		IF roa = {
+			parameters = {
+				fur_trimmed_finery = yes
+				dyed_finery_demand = yes
+				housing_cheese_demand = yes
+				court_finery_textiles_demand = yes
+				votive_silver_demand = yes
 				heritage_group_central_european = yes
 				heritage_group_balkan = yes
 				heritage_family_european = yes
+			}
+		} ELSE = {
+			parameters = {
+				fur_trimmed_finery = yes
+				dyed_finery_demand = yes
+				housing_cheese_demand = yes
+				court_finery_textiles_demand = yes
+				votive_silver_demand = yes
 			}
 		}
 	}
@@ -645,15 +869,20 @@ heritage_vlach = {
 			HERITAGE = heritage_vlach
 		}
 	}
-	parameters = {
-		housing_cheese_demand = yes
-		court_finery_textiles_demand = yes
-		votive_silver_demand = yes
-
-		MOD_DEPENDENT = {
-			IF roa = {
+	MOD_DEPENDENT = {
+		IF roa = {
+			parameters = {
+				housing_cheese_demand = yes
+				court_finery_textiles_demand = yes
+				votive_silver_demand = yes
 				heritage_group_balkan = yes
 				heritage_family_european = yes
+			}
+		} ELSE = {
+			parameters = {
+				housing_cheese_demand = yes
+				court_finery_textiles_demand = yes
+				votive_silver_demand = yes
 			}
 		}
 	}
@@ -673,18 +902,23 @@ heritage_caucasian = {
 			HERITAGE = heritage_caucasian
 		}
 	}
-	parameters = {
-		housing_fruit_demand = yes
-		court_finery_textiles_demand = yes
-		votive_silver_demand = yes
-
-		MOD_DEPENDENT = {
-			IF roa = {
+	MOD_DEPENDENT = {
+		IF roa = {
+			parameters = {
+				housing_fruit_demand = yes
+				court_finery_textiles_demand = yes
+				votive_silver_demand = yes
 				heritage_group_iranian = yes
 				heritage_group_levantine = yes
 				heritage_family_caucasian = yes
 				heritage_family_west_asian = yes
 				heritage_family_eurasian = yes
+			}
+		} ELSE = {
+			parameters = {
+				housing_fruit_demand = yes
+				court_finery_textiles_demand = yes
+				votive_silver_demand = yes
 			}
 		}
 	}
@@ -699,16 +933,22 @@ heritage_loloish = {
     	vanilla_ck3 = { heritage_loloish }
     }
 
-	parameters = {
-		# Copied from heritage_tai
-		housing_tea_demand = yes
-		court_finery_silk_demand = yes
-		votive_lacquerware_demand = yes
-
-		MOD_DEPENDENT = {
-			IF @[wtwsms|tfe] = {
+	MOD_DEPENDENT = {
+		IF @[wtwsms|tfe] = {
+			parameters = {
+				# Copied from heritage_tai
+				housing_tea_demand = yes
+				court_finery_silk_demand = yes
+				votive_lacquerware_demand = yes
 				heritage_group_lolo_burmese = yes
 				heritage_family_east_asian = yes
+			}
+		} ELSE = {
+			parameters = {
+				# Copied from heritage_tai
+				housing_tea_demand = yes
+				court_finery_silk_demand = yes
+				votive_lacquerware_demand = yes
 			}
 		}
 	}
@@ -730,21 +970,32 @@ heritage_baiyue = {
     	vanilla_ck3 = { heritage_baiyue }
     }
 
-	parameters = {
-		# Copied from heritage_viet
-		housing_tea_demand = yes
-		court_finery_silk_demand = yes
-		votive_incense_demand = yes
-
-		MOD_DEPENDENT = {
-			IF wtwsms = {
+	MOD_DEPENDENT = {
+		IF wtwsms = {
+			parameters = {
+				# Copied from heritage_viet
+				housing_tea_demand = yes
+				court_finery_silk_demand = yes
+				votive_incense_demand = yes
 				heritage_group_greater_chinese = yes
 				heritage_family_east_asian = yes
 				heritage_family_southeast_asian = yes
 			}
-			ELSE_IF tfe = {
+		} ELSE_IF tfe = {
+			parameters = {
+				# Copied from heritage_viet
+				housing_tea_demand = yes
+				court_finery_silk_demand = yes
+				votive_incense_demand = yes
 				heritage_group_chinese = yes
 				heritage_family_east_asian = yes
+			}
+		} ELSE = {
+			parameters = {
+				# Copied from heritage_viet
+				housing_tea_demand = yes
+				court_finery_silk_demand = yes
+				votive_incense_demand = yes
 			}
 		}
 	}
@@ -766,20 +1017,31 @@ heritage_dongyi = {
     	vanilla_ck3 = { heritage_dongyi }
     }
 
-	parameters = {
-		# Copied from heritage_chinese
-		housing_tea_demand = yes
-		court_finery_silk_demand = yes
-		votive_incense_demand = yes
-
-		MOD_DEPENDENT = {
-			IF wtwsms = {
+	MOD_DEPENDENT = {
+		IF wtwsms = {
+			parameters = {
+				# Copied from heritage_chinese
+				housing_tea_demand = yes
+				court_finery_silk_demand = yes
+				votive_incense_demand = yes
 				heritage_group_greater_chinese = yes
 				heritage_family_east_asian = yes
 			}
-			ELSE_IF tfe = {
+		} ELSE_IF tfe = {
+			parameters = {
+				# Copied from heritage_chinese
+				housing_tea_demand = yes
+				court_finery_silk_demand = yes
+				votive_incense_demand = yes
 				heritage_group_chinese = yes
 				heritage_family_east_asian = yes
+			}
+		} ELSE = {
+			parameters = {
+				# Copied from heritage_chinese
+				housing_tea_demand = yes
+				court_finery_silk_demand = yes
+				votive_incense_demand = yes
 			}
 		}
 	}
@@ -801,20 +1063,31 @@ heritage_alasiyan = {
     	vanilla_ck3 = { heritage_alasiyan }
     }
 
-	parameters = {
-		# Copied from heritage_phoenician
-		housing_olive_oil_demand = yes
-		court_finery_textiles_demand = yes
-		votive_ivory_demand = yes
-
-		MOD_DEPENDENT = {
-			IF wtwsms = {
+	MOD_DEPENDENT = {
+		IF wtwsms = {
+			parameters = {
+				# Copied from heritage_phoenician
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_ivory_demand = yes
 				heritage_group_west_asian = yes
 				heritage_family_west_asian = yes
 			}
-			ELSE_IF tfe = {
+		} ELSE_IF tfe = {
+			parameters = {
+				# Copied from heritage_phoenician
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_ivory_demand = yes
 				heritage_group_levantine = yes
 				heritage_family_middle_eastern = yes
+			}
+		} ELSE = {
+			parameters = {
+				# Copied from heritage_phoenician
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_ivory_demand = yes
 			}
 		}
 	}
@@ -846,14 +1119,13 @@ heritage_gallo_rhaetian_latin = {
 		}
 	}
 	audio_parameter = european
-	parameters = {
-		# Not sure what would be best, so just copied heritage_latin for now
-		housing_olive_oil_demand = yes
-		court_finery_textiles_demand = yes
-		votive_gold_demand = yes
-
-		MOD_DEPENDENT = {
-			IF tfe = {
+	MOD_DEPENDENT = {
+		IF tfe = {
+			parameters = {
+				# Not sure what would be best, so just copied heritage_latin for now
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 				heritage_group_latin = yes
 				heritage_family_mediterranean = yes
 			}
@@ -875,14 +1147,13 @@ heritage_british_latin = {
 		}
 	}
 	audio_parameter = european
-	parameters = {
-		# Not sure what would be best, so just copied heritage_latin for now
-		housing_olive_oil_demand = yes
-		court_finery_textiles_demand = yes
-		votive_gold_demand = yes
-
-		MOD_DEPENDENT = {
-			IF tfe = {
+	MOD_DEPENDENT = {
+		IF tfe = {
+			parameters = {
+				# Not sure what would be best, so just copied heritage_latin for now
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 				heritage_group_latin = yes
 				heritage_family_mediterranean = yes
 			}
@@ -904,14 +1175,13 @@ heritage_occitan = {
 		}
 	}
 	audio_parameter = european
-	parameters = {
-		# Not sure what would be best, so just copied heritage_latin for now
-		housing_olive_oil_demand = yes
-		court_finery_textiles_demand = yes
-		votive_gold_demand = yes
-
-		MOD_DEPENDENT = {
-			IF tfe = {
+	MOD_DEPENDENT = {
+		IF tfe = {
+			parameters = {
+				# Not sure what would be best, so just copied heritage_latin for now
+				housing_olive_oil_demand = yes
+				court_finery_textiles_demand = yes
+				votive_gold_demand = yes
 				heritage_group_latin = yes
 				heritage_family_mediterranean = yes
 			}
@@ -939,13 +1209,10 @@ heritage_hunnic = {
 		}
 	}
 	audio_parameter = european
-	parameters = {
-		housing_cheese_demand = yes
-		court_finery_furs_demand = yes
-		votive_gold_demand = yes
 
-		MOD_DEPENDENT = {
-			IF tfe = {
+	MOD_DEPENDENT = {
+		IF tfe = {
+			parameters = {
 				heritage_group_turkic = yes
 				heritage_family_steppe = yes
 			}
